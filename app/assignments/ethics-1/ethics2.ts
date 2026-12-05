@@ -6,8 +6,8 @@
 
 import type { Block, Section } from "./ethics";
 
-// TODO: fill in the meeting date and everyone who attended.
-export const MEETING = "**Team meeting:** [date], attended by [names: list everyone present]";
+export const MEETING =
+  "**Team meeting:** December 5, 2026, attended by Andy Huoy, Adithi Srikrishna, Anton Sun, and Jerry Wen";
 
 export const INTRO: Block[] = [
   "We read the \"Ethics Scenarios\" and \"What Can You Do?\" decks together, then applied their tools to one of our own Ethics 1 cases (New York City's MyCity chatbot) and to a case another Section 1 team chose (Flo Health's data sharing, Issue 12 in the section summary).",
