@@ -1,11 +1,13 @@
 // Ethics 1: "Ethics in Software Engineering", our team's paper for COMP 523
 // (Dr. Paul Stotts), transcribed from the submitted Google Doc.
 
-// A paragraph, a bulleted or numbered list, or a two-column table.
+// A paragraph, a bulleted or numbered list, a two-column table, or a sample
+// email (used in Ethics 2).
 export type Block =
   | string
   | { list: string[]; ordered?: boolean }
-  | { table: { head: [string, string]; rows: [string, string][] } };
+  | { table: { head: [string, string]; rows: [string, string][] } }
+  | { email: { subject: string; body: string } };
 
 export type Section = {
   heading: string;

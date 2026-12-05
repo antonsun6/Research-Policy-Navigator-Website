@@ -19,6 +19,14 @@ const ASSIGNMENTS: Assignment[] = [
       "Ethics in Software Engineering: three case studies of unethical software (Uber's Greyball, Amazon's hiring model, and NYC's MyCity chatbot) and what they mean for Nora.",
     href: "/assignments/ethics-1",
   },
+  {
+    title: "Ethics 2",
+    status: "In Progress",
+    summary:
+      "Revised analysis: the Ethics Scenarios and What Can You Do? tools applied to our MyCity case and to another team's Flo Health data-sharing case.",
+    // Shares a page with Ethics 1; this jumps straight to it.
+    href: "/assignments/ethics-1#ethics-2",
+  },
 ];
 
 export default function AssignmentsPage() {
