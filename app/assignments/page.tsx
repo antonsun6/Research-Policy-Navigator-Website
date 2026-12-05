@@ -21,7 +21,7 @@ const ASSIGNMENTS: Assignment[] = [
   },
   {
     title: "Ethics 2",
-    status: "In Progress",
+    status: "Delivered",
     summary:
       "Revised analysis: the Ethics Scenarios and What Can You Do? tools applied to our MyCity case and to another team's Flo Health data-sharing case.",
     // Shares a page with Ethics 1; this jumps straight to it.

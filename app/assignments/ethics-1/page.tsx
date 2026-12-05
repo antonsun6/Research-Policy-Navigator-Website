@@ -217,7 +217,7 @@ export default function EthicsPage() {
 
       <hr className="mx-auto w-full max-w-3xl border-[var(--border)]" />
 
-      <PaperHeader id="ethics-2" status="In Progress" title={PAPERS[1].label}>
+      <PaperHeader id="ethics-2" status="Delivered" title={PAPERS[1].label}>
         <p className="text-sm text-[var(--foreground)]/60">
           {ethics1.AUTHORS.join(", ")} · COMP 523, Dr. Paul Stotts
         </p>
