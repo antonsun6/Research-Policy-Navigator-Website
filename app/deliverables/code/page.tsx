@@ -9,7 +9,7 @@ const DOC = (path: string) => `${REPO}/blob/dev/${path}`;
 const LINKS = [
   { label: "Repository on GitHub", href: REPO },
   { label: "Download the code (.zip)", href: ZIP },
-  { label: "README: install and run", href: `${REPO}#running-locally` },
+  { label: "README: install and run", href: `${REPO}#download-and-install` },
 ];
 
 const CONTENTS = [
