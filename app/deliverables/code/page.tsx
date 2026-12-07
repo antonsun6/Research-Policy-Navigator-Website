@@ -1,14 +1,23 @@
 import SectionHeading from "@/components/SectionHeading";
 import { STATUS_STYLES, findDeliverable } from "@/lib/deliverables";
+import {
+  SETUP_INTRO,
+  SETUP_STEPS,
+  SETUP_VIDEO_ID,
+  SETUP_VIDEO_URL,
+  TROUBLESHOOTING,
+  ZIP_URL,
+} from "@/lib/setup";
+import { Inline } from "../design-document/Markdown";
 
 const REPO = "https://github.com/jerrywen2005/Nora-Research-Policy-Navigator";
-// dev is the repository's default branch and holds the final code.
-const ZIP = `${REPO}/archive/refs/heads/dev.zip`;
 const DOC = (path: string) => `${REPO}/blob/dev/${path}`;
 
 const LINKS = [
   { label: "Repository on GitHub", href: REPO },
-  { label: "Download the code (.zip)", href: ZIP },
+  // The .zip is of dev, the repository's default branch, which holds the final code.
+  { label: "Download the code (.zip)", href: ZIP_URL },
+  { label: "Setup video", href: SETUP_VIDEO_URL },
   { label: "README: install and run", href: `${REPO}#download-and-install` },
 ];
 
@@ -20,14 +29,6 @@ const CONTENTS = [
   [".github/workflows/", "CI: lint, tests with 100% backend coverage, the frontend build, and both Docker images."],
 ];
 
-const STEPS = [
-  "Install Docker Desktop (Mac or Windows) or Docker Engine (Linux).",
-  "Download the .zip above and unzip it, or clone the repository with git.",
-  "In the unzipped folder, run `docker compose up --build`. The first run downloads the images and an embedding model, which takes a few minutes.",
-  "Open http://localhost:5173 and sign in with the demo accounts `researcher1` or `admin1` (no password).",
-  "Optional: for AI-written answers in Ask, copy `.env.example` to `.env` and set the `LLM_` settings it describes. Without them, Ask still shows the matching policy sections.",
-];
-
 const DOCS = [
   { label: "Docs index", href: DOC("docs/README.md") },
   { label: "API contract", href: DOC("docs/api.md") },
@@ -36,23 +37,6 @@ const DOCS = [
   { label: "Deployment on Carolina CloudApps", href: DOC("docs/deployment.md") },
   { label: "Decision log", href: DOC("docs/decisions.md") },
 ];
-
-function Code({ text }: { text: string }) {
-  // Renders `backticked` spans as code.
-  return (
-    <>
-      {text.split(/(`[^`]+`)/).map((part, i) =>
-        part.startsWith("`") ? (
-          <code key={i} className="rounded bg-[var(--carolina-soft)] px-1 py-0.5 text-[0.85em]">
-            {part.slice(1, -1)}
-          </code>
-        ) : (
-          part
-        ),
-      )}
-    </>
-  );
-}
 
 function ExternalLink({ href, label }: { href: string; label: string }) {
   return (
@@ -110,15 +94,66 @@ export default function CodePage() {
         </ul>
       </section>
 
-      <section className="mx-auto flex w-full max-w-3xl flex-col gap-4 text-left">
+      <section
+        id="setup"
+        className="mx-auto flex w-full max-w-3xl scroll-mt-24 flex-col gap-4 text-left"
+      >
         <SectionHeading>Unpack, Install and Run</SectionHeading>
-        <ol className="flex list-decimal flex-col gap-2 rounded-2xl card-surface p-6 pl-10 text-sm text-[var(--foreground)]/80">
-          {STEPS.map((step) => (
-            <li key={step}>
-              <Code text={step} />
+        <p className="text-sm text-[var(--foreground)]/70">{SETUP_INTRO}</p>
+
+        <div className="aspect-video w-full overflow-hidden rounded-2xl card-surface">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${SETUP_VIDEO_ID}`}
+            title="Nora: setting up and running locally"
+            className="h-full w-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+        <p className="text-center text-xs text-[var(--foreground)]/60">
+          The setup video has no narration, and it ends once Nora is running. The written steps
+          below explain each part, including how to stop Nora (Ctrl+C) and how to reset its data
+          (<code>docker compose down -v</code>) in step 7.
+        </p>
+
+        <ol className="flex flex-col gap-4">
+          {SETUP_STEPS.map((step, i) => (
+            <li key={step.title} className="rounded-2xl card-surface p-6">
+              <h3 className="font-semibold text-[var(--navy)]">
+                <span className="mr-2 text-[var(--carolina-ink)]">Step {i + 1}.</span>
+                {step.title}
+              </h3>
+              {step.command && (
+                <pre className="mt-3 overflow-x-auto rounded-lg bg-[var(--navy)] px-4 py-3 text-sm text-white">
+                  <code>{step.command}</code>
+                </pre>
+              )}
+              <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-[var(--foreground)]/80 marker:text-[var(--carolina)]">
+                {step.details.map((d) => (
+                  <li key={d}>
+                    <Inline text={d} />
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>
+
+        <h3 className="mt-4 text-lg font-semibold text-[var(--navy)]">If something goes wrong</h3>
+        <ul className="flex flex-col gap-3 rounded-2xl card-surface p-6 text-sm">
+          {TROUBLESHOOTING.map((t) => (
+            <li key={t.problem}>
+              <p className="font-semibold text-[var(--navy)]">
+                <Inline text={t.problem} />
+              </p>
+              <p className="mt-0.5 text-[var(--foreground)]/80">
+                <Inline text={t.fix} />
+              </p>
+            </li>
+          ))}
+        </ul>
+
         <p className="text-sm text-[var(--foreground)]/70">
           The README in the package has these steps, how to run without Docker, and the test and
           lint commands. Installing on Carolina CloudApps is covered in the deployment doc and the{" "}
