@@ -282,12 +282,4 @@ export const VIDEOS: {
       { label: "Written setup steps", href: "/deliverables/code#setup" },
     ],
   },
-  {
-    title: "Setting up Nora on Carolina CloudApps",
-    audience: "The client's CloudApps admin",
-    covers: "Every step in the setup section above, from building the containers to checking that it works, plus how to install an update later.",
-    status: "Waiting on Client",
-    links: [{ label: "Deployment doc (GitHub)", href: "https://github.com/jerrywen2005/Nora-Research-Policy-Navigator/blob/dev/docs/deployment.md" }],
-    note: "Can't be recorded until the client's team sets up their CloudApps project, which they own. Until then, the setup section above and the deployment doc have every step.",
-  },
 ];
