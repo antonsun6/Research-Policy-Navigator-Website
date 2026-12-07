@@ -57,7 +57,7 @@ const CATEGORIES: LinkCategory[] = [
     links: [
       {
         title: "Project code repository",
-        url: "https://github.com/jerrywen2005/UNC-Research-Policy-Navigator",
+        url: "https://github.com/jerrywen2005/Nora-Research-Policy-Navigator",
         description: "GitHub repository for Nora.",
       },
       {
@@ -71,9 +71,19 @@ const CATEGORIES: LinkCategory[] = [
         description: "Our shared Google Doc with project and team materials.",
       },
       {
-        title: "Team presentation",
-        url: "https://docs.google.com/presentation/d/1GuRE6Fun3bqSqhxmSSWdqnYrIDVIcVi9l0g0fTJ22U4/edit?usp=sharing",
-        description: "Our Google Slides deck for class presentations.",
+        title: "Midterm presentation slides",
+        url: "https://docs.google.com/presentation/d/1O0Orxlok_bTgrbHaOwihrkK2-lytLHTvkFrpDAPimJw/edit?usp=sharing",
+        description: "Our Oct 5 midterm presentation (Google Slides). Every presentation is on the Presentations page.",
+      },
+      {
+        title: "RAG tech talk slides",
+        url: "https://docs.google.com/presentation/d/1-YEBa96vZCVtgozI1HmThTfhyBN8rXVg/edit?usp=sharing&ouid=109504961829361109080&rtpof=true&sd=true",
+        description: "Our Nov 2 tech talk on Retrieval-Augmented Generation.",
+      },
+      {
+        title: "RAG tech talk demo code",
+        url: "https://github.com/jerrywen2005/Rag-Demo-Tech-Talk",
+        description: "The small RAG app we demoed live in the tech talk.",
       },
       {
         title: "Final presentation video",
@@ -82,13 +92,18 @@ const CATEGORIES: LinkCategory[] = [
       },
       {
         title: "Final presentation slides",
-        url: "/presentations/Nora-Final-Presentation.pdf",
-        description: "The slides used in our final presentation video (PDF).",
+        url: "https://docs.google.com/presentation/d/1_nwbMVSePidEtaLNk1rxLQuuSnSN9FlM/edit?usp=sharing&ouid=109504961829361109080&rtpof=true&sd=true",
+        description: "The PowerPoint deck used in our final presentation video.",
       },
       {
-        title: "Website demo video",
+        title: "Final presentation slides (PDF)",
+        url: "/presentations/Nora-Final-Presentation.pdf",
+        description: "The same slides as a PDF.",
+      },
+      {
+        title: "Midterm demo video",
         url: "https://www.youtube.com/watch?v=_PJUcRrzcuw",
-        description: "A video walkthrough of this team website.",
+        description: "Our Oct 13 Zoom demo of Nora's first two workflows to Jeanne Lovmo.",
       },
     ],
   },

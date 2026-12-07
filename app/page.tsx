@@ -42,7 +42,12 @@ const QUICK_LINKS = [
   {
     href: "/deliverables",
     title: "Deliverables",
-    description: "What we've delivered, starting with the product spec.",
+    description: "Our five formal deliverables and eight milestones, including the code.",
+  },
+  {
+    href: "/presentations",
+    title: "Presentations",
+    description: "Our final presentation video and slides, and every earlier presentation and demo.",
   },
   {
     href: "/assignments",

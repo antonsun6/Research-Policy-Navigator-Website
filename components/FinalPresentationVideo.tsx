@@ -1,12 +1,17 @@
+import {
+  FINAL_SLIDES_PDF_URL,
+  FINAL_SLIDES_PPTX_URL,
+  FINAL_VIDEO_URL,
+} from "@/lib/presentations";
+
 // Our COMP 523 final demo presentation video (due Sun, Dec 6) and the slides
 // shown in it.
-export const FINAL_PRESENTATION_URL = "https://youtu.be/fm2RD6Y5J54";
-export const FINAL_SLIDES_URL = "/presentations/Nora-Final-Presentation.pdf";
 const EMBED_URL = "https://www.youtube-nocookie.com/embed/fm2RD6Y5J54";
 
 const LINKS = [
-  { href: FINAL_SLIDES_URL, label: "Presentation slides (PDF)" },
-  { href: FINAL_PRESENTATION_URL, label: "Watch on YouTube" },
+  { href: FINAL_SLIDES_PPTX_URL, label: "Slides (PowerPoint)" },
+  { href: FINAL_SLIDES_PDF_URL, label: "Slides (PDF)" },
+  { href: FINAL_VIDEO_URL, label: "Watch on YouTube" },
 ];
 
 export default function FinalPresentationVideo() {
