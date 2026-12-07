@@ -1,7 +1,50 @@
-import EmptyState from "@/components/EmptyState";
 import SectionHeading from "@/components/SectionHeading";
 import { STATUS_STYLES, findDeliverable } from "@/lib/deliverables";
-import { IDEAL_PLAN, IDEAL_PLAN_INTRO } from "./plan";
+import {
+  ACTUAL_PLAN,
+  ACTUAL_PLAN_INTRO,
+  IDEAL_PLAN,
+  IDEAL_PLAN_INTRO,
+  type PlanSection,
+} from "./plan";
+
+function PlanCard({ section, i }: { section: PlanSection; i: number }) {
+  return (
+    <section
+      id={section.id}
+      className="mx-auto w-full max-w-3xl scroll-mt-36 overflow-hidden rounded-2xl card-surface text-left"
+    >
+      <header className="border-b border-[var(--border)] border-l-4 border-l-[var(--navy)] bg-[var(--carolina-soft)]/50 px-6 py-5 sm:px-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--carolina-ink)]">
+          Section {String(i + 1).padStart(2, "0")}
+        </p>
+        <h3 className="mt-1 text-2xl font-semibold tracking-tight text-[var(--navy)]">
+          {section.title}
+        </h3>
+        {section.intro && (
+          <p className="mt-2 text-sm leading-relaxed text-[var(--foreground)]/60">
+            {section.intro}
+          </p>
+        )}
+      </header>
+
+      <div className="px-6 py-6 sm:px-8">
+        <ul className="flex list-disc flex-col gap-3 pl-5 marker:text-[var(--carolina)]">
+          {section.items.map((planItem) => (
+            <li key={planItem.title} className="pl-1 text-sm leading-relaxed">
+              <span className="font-semibold text-[var(--navy)]">
+                {planItem.title}
+              </span>
+              <span className="text-[var(--foreground)]/70">
+                {" "}— {planItem.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 export default function TestPlanPage() {
   const item = findDeliverable("D3");
@@ -50,49 +93,19 @@ export default function TestPlanPage() {
       </section>
 
       {IDEAL_PLAN.map((section, i) => (
-        <section
-          key={section.id}
-          id={section.id}
-          className="mx-auto w-full max-w-3xl scroll-mt-36 overflow-hidden rounded-2xl card-surface text-left"
-        >
-          <header className="border-b border-[var(--border)] border-l-4 border-l-[var(--navy)] bg-[var(--carolina-soft)]/50 px-6 py-5 sm:px-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--carolina-ink)]">
-              Section {String(i + 1).padStart(2, "0")}
-            </p>
-            <h3 className="mt-1 text-2xl font-semibold tracking-tight text-[var(--navy)]">
-              {section.title}
-            </h3>
-            {section.intro && (
-              <p className="mt-2 text-sm leading-relaxed text-[var(--foreground)]/60">
-                {section.intro}
-              </p>
-            )}
-          </header>
-
-          <div className="px-6 py-6 sm:px-8">
-            <ul className="flex list-disc flex-col gap-3 pl-5 marker:text-[var(--carolina)]">
-              {section.items.map((planItem) => (
-                <li key={planItem.title} className="pl-1 text-sm leading-relaxed">
-                  <span className="font-semibold text-[var(--navy)]">
-                    {planItem.title}
-                  </span>
-                  <span className="text-[var(--foreground)]/70">
-                    {" "}— {planItem.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <PlanCard key={section.id} section={section} i={i} />
       ))}
 
       <section className="flex flex-col gap-6">
         <SectionHeading>Part 2: What We Will Actually Test</SectionHeading>
-        <EmptyState>
-          Coming soon: exactly what we will test, who tests it and when, and the
-          environments and software versions we test on.
-        </EmptyState>
+        <p className="mx-auto max-w-2xl text-center text-sm text-[var(--foreground)]/70">
+          {ACTUAL_PLAN_INTRO}
+        </p>
       </section>
+
+      {ACTUAL_PLAN.map((section, i) => (
+        <PlanCard key={section.id} section={section} i={i} />
+      ))}
     </div>
   );
 }

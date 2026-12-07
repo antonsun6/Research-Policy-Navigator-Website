@@ -37,7 +37,7 @@ export const DELIVERABLES: Deliverable[] = [
   {
     id: "D3",
     title: "Test Plan",
-    status: "In Progress",
+    status: "Delivered",
     href: "/deliverables/test-plan",
     summary:
       "What we would test with unlimited time and exactly what we will test: automated unit tests, integration and system tests, acceptance testing, environments, and who tests when.",
@@ -45,7 +45,7 @@ export const DELIVERABLES: Deliverable[] = [
   {
     id: "D4",
     title: "User Manual",
-    status: "In Progress",
+    status: "Delivered",
     href: "/deliverables/user-manual",
     summary:
       "Our documentation plan, plus guides for researchers using Nora and administrators deploying and managing it, with how-to videos for our client.",
@@ -53,10 +53,10 @@ export const DELIVERABLES: Deliverable[] = [
   {
     id: "D5",
     title: "Code",
-    status: "Planned",
+    status: "Delivered",
     href: "/deliverables/code",
     summary:
-      "Nora's source code on GitHub, consistently styled and documented, with a README explaining how to install and run it.",
+      "Nora's source code on GitHub, consistently styled and documented, with a README explaining how to install and run it, and a downloadable package.",
   },
 ];
 
@@ -105,7 +105,7 @@ export const MILESTONES: Deliverable[] = [
   {
     id: "M6",
     title: "Platform Selection",
-    status: "In Progress",
+    status: "Delivered",
     href: "/deliverables/platform-selection",
     summary:
       "The alternatives we evaluated for each part of Nora's stack, and what we chose and why.",
@@ -113,14 +113,14 @@ export const MILESTONES: Deliverable[] = [
   {
     id: "M7",
     title: "Architecture Diagram",
-    status: "In Progress",
+    status: "Delivered",
     href: "/deliverables/architecture-diagram",
     summary: "How Nora's frontend, backend, database, and external services fit together.",
   },
   {
     id: "M8",
     title: "Client Handoff Plan",
-    status: "In Progress",
+    status: "Delivered",
     href: "/deliverables/client-handoff-plan",
     summary:
       "How Nora's code, hosting, and accounts pass to UNC Research at the end of the semester.",

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import FinalPresentationVideo from "@/components/FinalPresentationVideo";
+import PresentationList from "@/components/PresentationList";
 import SectionHeading from "@/components/SectionHeading";
 import {
   DELIVERABLES,
@@ -57,6 +59,23 @@ export default function DeliverablesPage() {
           formal deliverables.
         </p>
         <DeliverableList items={MILESTONES} />
+      </section>
+
+      <section id="presentations" className="flex scroll-mt-24 flex-col gap-6">
+        <SectionHeading>Presentations</SectionHeading>
+        <p className="mx-auto max-w-2xl text-center text-sm text-[var(--foreground)]/70">
+          Our final presentation video and slides, and the materials from every earlier
+          presentation and demo. They&apos;re also on the{" "}
+          <Link
+            href="/presentations"
+            className="font-medium text-[var(--carolina-ink)] underline underline-offset-2"
+          >
+            Presentations
+          </Link>{" "}
+          page.
+        </p>
+        <FinalPresentationVideo />
+        <PresentationList />
       </section>
     </div>
   );

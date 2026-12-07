@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FinalPresentationVideo from "@/components/FinalPresentationVideo";
 import NextMeeting from "@/components/NextMeeting";
 import PageHeader from "@/components/PageHeader";
 import SectionHeading from "@/components/SectionHeading";
@@ -41,7 +42,12 @@ const QUICK_LINKS = [
   {
     href: "/deliverables",
     title: "Deliverables",
-    description: "What we've delivered, starting with the product spec.",
+    description: "Our five formal deliverables and eight milestones, including the code.",
+  },
+  {
+    href: "/presentations",
+    title: "Presentations",
+    description: "Our final presentation video and slides, and every earlier presentation and demo.",
   },
   {
     href: "/assignments",
@@ -79,6 +85,16 @@ export default function OverviewPage() {
           answers with citations and links to the relevant UNC Research
           materials.
         </p>
+      </section>
+
+      <section className="flex flex-col gap-6">
+        <SectionHeading>Final Presentation</SectionHeading>
+        <p className="mx-auto max-w-2xl text-center text-sm text-[var(--foreground)]/70">
+          Our final demo presentation video: what Nora does, a walkthrough of
+          the application, and the state we&apos;re leaving the project in.
+          The slides we used are linked below the video.
+        </p>
+        <FinalPresentationVideo />
       </section>
 
       <section className="mx-auto grid w-full max-w-4xl grid-cols-2 overflow-hidden rounded-2xl card-surface sm:grid-cols-4">
