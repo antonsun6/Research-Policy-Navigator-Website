@@ -36,6 +36,14 @@ export const PRESENTATIONS: Presentation[] = [
     links: [],
   },
   {
+    date: "Sun, Nov 15, 2026",
+    title: "MVP video demo",
+    audience: "Our coach, Vinir Rai (recorded on Zoom)",
+    summary:
+      "Our formal MVP demo video, recorded on Zoom and sent to our coach: a walkthrough of Nora's workflows and the requirements we built.",
+    links: [{ label: "Video (YouTube)", href: "https://www.youtube.com/watch?v=ZDu8ulMhtOQ" }],
+  },
+  {
     date: "Thu, Nov 12, 2026",
     title: "MVP demo",
     audience: "Our coach, Vinir Rai (live on a call)",

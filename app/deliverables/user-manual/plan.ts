@@ -271,6 +271,7 @@ export const SCHEDULE: Table = {
 
 const REPO = "https://github.com/jerrywen2005/Nora-Research-Policy-Navigator";
 const VIDEO = "https://youtu.be/fm2RD6Y5J54";
+const MVP_VIDEO = "https://www.youtube.com/watch?v=ZDu8ulMhtOQ";
 
 export type Guide = {
   id: string;
@@ -293,7 +294,10 @@ export const GUIDES: Guide[] = [
       "Answers are **general information, not a compliance determination**. Follow the cited policy and contact the office for a decision.",
       "Rate an answer **helpful** or **not helpful**, and **save** answers and documents to find them later under **Saved**. Common questions answered by UNC Research are under **FAQs**.",
     ],
-    links: [{ label: "Watch the researcher walkthrough (5:05 in our final video)", href: `${VIDEO}?t=305` }],
+    links: [
+      { label: "Watch the researcher walkthrough (5:05 in our final video)", href: `${VIDEO}?t=305` },
+      { label: "Watch our MVP demo video", href: MVP_VIDEO },
+    ],
   },
   {
     id: "admin-guide",
@@ -306,7 +310,10 @@ export const GUIDES: Guide[] = [
       "**Archive** a policy to hide it without losing it. An archived policy can be restored to a draft, or **permanently deleted**, which asks for confirmation. Nothing is deleted silently.",
       "**FAQs:** write a question and answer, choose its topic and any policies it cites, set its display order, and publish it to show it on the FAQ page and its topic page.",
     ],
-    links: [{ label: "Watch the admin walkthrough (7:49 in our final video)", href: `${VIDEO}?t=469` }],
+    links: [
+      { label: "Watch the admin walkthrough (7:49 in our final video)", href: `${VIDEO}?t=469` },
+      { label: "Watch our MVP demo video", href: MVP_VIDEO },
+    ],
   },
   {
     id: "deployment-guide",
