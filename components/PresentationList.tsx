@@ -12,18 +12,21 @@ export default function PresentationList() {
           <p className="mt-1 text-sm text-[var(--foreground)]/70">{p.summary}</p>
           {p.links.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">
-              {p.links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full card-surface px-3 py-1.5 text-sm font-medium text-[var(--navy)] transition-colors hover:border-[var(--carolina)]"
-                >
-                  {link.label}
-                  <span className="ml-1 text-[var(--carolina)]">↗</span>
-                </a>
-              ))}
+              {p.links.map((link) => {
+                const external = !link.href.startsWith("/");
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    className="rounded-full card-surface px-3 py-1.5 text-sm font-medium text-[var(--navy)] transition-colors hover:border-[var(--carolina)]"
+                  >
+                    {link.label}
+                    <span className="ml-1 text-[var(--carolina)]">{external ? "↗" : "→"}</span>
+                  </a>
+                );
+              })}
             </div>
           )}
         </li>

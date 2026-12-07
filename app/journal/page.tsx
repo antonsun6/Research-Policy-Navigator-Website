@@ -60,7 +60,7 @@ const ENTRIES: JournalEntry[] = [
     type: "coach",
     title: "Coach meeting with Vinir Rai",
     summary:
-      "Gave the mini live demo against the requirements checklist on the website and went over the remaining deliverables and fixes.",
+      "Gave our MVP demo live on the call (not recorded): every functional requirement and at least 75% of the non-functional ones working, checked off against the requirements checklist on the website. Then went over the remaining deliverables and fixes.",
     keyPoints: [
       "Mini live demo using the website's checklist of every functional and non-functional requirement, with what's done checked off. Anything left needs a timeline to finish (aim for Nov 15, Nov 19 at the latest) or a documented reason for dropping it.",
       "Formal video demo due Sun, Nov 15: more formal than the one recorded with the client, walking through the workflows and the requirements we built.",

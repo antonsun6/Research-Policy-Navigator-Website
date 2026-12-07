@@ -36,6 +36,14 @@ export const PRESENTATIONS: Presentation[] = [
     links: [],
   },
   {
+    date: "Thu, Nov 12, 2026",
+    title: "MVP demo",
+    audience: "Our coach, Vinir Rai (live on a call)",
+    summary:
+      "A live demo of the MVP, which had to have every functional requirement and at least 75% of the non-functional requirements working, checked off against the requirements checklist on this site. It was demoed live on the call and wasn't recorded.",
+    links: [{ label: "Requirements checklist", href: "/checklist" }],
+  },
+  {
     date: "Mon, Nov 2, 2026",
     title: "Tech talk: Retrieval-Augmented Generation (RAG)",
     audience: "COMP 523",
