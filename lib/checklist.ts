@@ -8,7 +8,7 @@ export type ChecklistStatus = {
   note?: string;
 };
 
-export const CHECKLIST_UPDATED = "Nov 12, 2026";
+export const CHECKLIST_UPDATED = "Dec 6, 2026";
 
 export const CHECKLIST_STATUS: Record<string, ChecklistStatus> = {
   // Functional, Definite
@@ -24,7 +24,7 @@ export const CHECKLIST_STATUS: Record<string, ChecklistStatus> = {
   F10: { done: true },
   F11: {
     done: false,
-    note: "Admin pages are done; changing a document doesn't re-run ingestion for Ask yet.",
+    note: "Admin pages are done; editing a document doesn't re-process it for Ask yet (future work).",
   },
 
   // Functional, Perhaps
@@ -48,9 +48,9 @@ export const CHECKLIST_STATUS: Record<string, ChecklistStatus> = {
   },
   NF4: { done: true },
   NF5: { done: false, note: "A typical answer takes about 7 s, but the slowest take about 14 s." },
-  NF6: { done: false, note: "Waiting on UNC to approve an AI provider." },
+  NF6: { done: false, note: "The dashboard is aggregates only. Answers use our own OpenAI key until UNC approves a provider; the client will use their own." },
   NF7: { done: true },
-  NF8: { done: false },
+  NF8: { done: true, note: "Checked Nov 15: all 17 pages at 375, 768 and 1440 px, keyboard, and axe-core WCAG 2.1 AA." },
   NF9: { done: true },
-  NF10: { done: false, note: "CI enforces linting and coverage; the handoff documentation is in progress." },
+  NF10: { done: false, note: "CI enforces linting and 100% coverage. The handoff documentation is delivered at the Dec 8 handoff." },
 };
