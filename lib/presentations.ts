@@ -14,7 +14,6 @@ export type Presentation = {
 export const FINAL_VIDEO_URL = "https://youtu.be/fm2RD6Y5J54";
 export const FINAL_SLIDES_PPTX_URL =
   "https://docs.google.com/presentation/d/1_nwbMVSePidEtaLNk1rxLQuuSnSN9FlM/edit?usp=sharing&ouid=109504961829361109080&rtpof=true&sd=true";
-export const FINAL_SLIDES_PDF_URL = "/presentations/Nora-Final-Presentation.pdf";
 
 export const PRESENTATIONS: Presentation[] = [
   {
@@ -26,7 +25,6 @@ export const PRESENTATIONS: Presentation[] = [
     links: [
       { label: "Video (YouTube)", href: FINAL_VIDEO_URL },
       { label: "Slides (PowerPoint)", href: FINAL_SLIDES_PPTX_URL },
-      { label: "Slides (PDF)", href: FINAL_SLIDES_PDF_URL },
     ],
   },
   {

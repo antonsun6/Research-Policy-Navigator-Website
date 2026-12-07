@@ -57,6 +57,9 @@ const TBD_DATES: Record<string, string> = {
   "2026-11-26": "Thanksgiving",
 };
 
+// Regular meetings that didn't happen, by date and type.
+const CANCELLED: { date: string; type: EventType }[] = [{ date: "2026-11-19", type: "coach" }];
+
 // One-off meetings that don't follow a series (e.g. a rescheduled or extra meeting).
 const EXTRA_EVENTS: TimelineEvent[] = [
   {
@@ -87,6 +90,30 @@ const EXTRA_EVENTS: TimelineEvent[] = [
     date: "2026-11-11",
     time: "1:30 – 3:00 PM",
     title: "Team meeting",
+    type: "team",
+  },
+  {
+    date: "2026-11-14",
+    time: "Time not recorded",
+    title: "Team meeting: finishing the MVP",
+    type: "team",
+  },
+  {
+    date: "2026-11-18",
+    time: "Time not recorded",
+    title: "Team meeting: preparing for the Steering Group showcase",
+    type: "team",
+  },
+  {
+    date: "2026-12-04",
+    time: "Time not recorded",
+    title: "Team meeting: project work session",
+    type: "team",
+  },
+  {
+    date: "2026-12-06",
+    time: "Time not recorded",
+    title: "Team meeting: recording the final presentation",
     type: "team",
   },
   {
@@ -170,6 +197,7 @@ function buildTimeline(): TimelineEvent[] {
     ) {
       // A one-off meeting of the same type on that date replaces the regular one.
       if (EXTRA_EVENTS.some((e) => e.date === date && e.type === series.type)) continue;
+      if (CANCELLED.some((e) => e.date === date && e.type === series.type)) continue;
       events.push({
         date,
         time: series.time,

@@ -31,6 +31,53 @@ const TYPE_STYLES: Record<MeetingType, { label: string; badge: string }> = {
 // entries are shown newest first.
 const ENTRIES: JournalEntry[] = [
   {
+    date: "2026-12-06",
+    type: "team",
+    title: "Recording the final presentation",
+    summary: "Recorded our final presentation video and finished the slides.",
+  },
+  {
+    date: "2026-12-04",
+    type: "team",
+    title: "Final project work session",
+    summary: "Worked on the project together ahead of the final presentation and the Dec 8 handoff.",
+  },
+  {
+    date: "2026-11-18",
+    type: "team",
+    title: "Preparing for the Steering Group showcase",
+    summary:
+      "The day before presenting to the Link's Steering Group: planned the showcase, finalized the product, and prepared the presentation.",
+  },
+  {
+    date: "2026-11-14",
+    type: "team",
+    title: "Finishing the MVP",
+    summary: "The day before the MVP was due: worked on the remaining requirements together and finished the MVP.",
+  },
+  {
+    date: "2026-11-12",
+    type: "coach",
+    title: "Coach meeting with Vinir Rai",
+    summary:
+      "Gave the mini live demo against the requirements checklist on the website and went over the remaining deliverables and fixes.",
+    keyPoints: [
+      "Mini live demo using the website's checklist of every functional and non-functional requirement, with what's done checked off. Anything left needs a timeline to finish (aim for Nov 15, Nov 19 at the latest) or a documented reason for dropping it.",
+      "Formal video demo due Sun, Nov 15: more formal than the one recorded with the client, walking through the workflows and the requirements we built.",
+      "Finish the MVP: bring the RAG pipeline from the tech talk demo into the app and improve it.",
+      "Final presentation video: 2 to 2.5 minutes per person.",
+      "Functional video for Vinir: 5 to 6 minutes.",
+    ],
+    actionItems: [
+      { task: "Look into searches." },
+      { task: "Combine F10 and F11 in the specification." },
+      { task: "Move the references and disclaimer from below the answer to above it." },
+      { task: "Implement the archive tab." },
+      { task: "Make sure every line of each requirement can be completed." },
+      { task: "Clean up all loose ends." },
+    ],
+  },
+  {
     date: "2026-12-03",
     type: "client",
     title: "Technical review with the Steering Group's tech experts",

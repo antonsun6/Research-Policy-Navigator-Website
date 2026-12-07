@@ -1,5 +1,4 @@
 import {
-  FINAL_SLIDES_PDF_URL,
   FINAL_SLIDES_PPTX_URL,
   FINAL_VIDEO_URL,
 } from "@/lib/presentations";
@@ -9,8 +8,7 @@ import {
 const EMBED_URL = "https://www.youtube-nocookie.com/embed/fm2RD6Y5J54";
 
 const LINKS = [
-  { href: FINAL_SLIDES_PPTX_URL, label: "Slides (PowerPoint)" },
-  { href: FINAL_SLIDES_PDF_URL, label: "Slides (PDF)" },
+  { href: FINAL_SLIDES_PPTX_URL, label: "Presentation slides" },
   { href: FINAL_VIDEO_URL, label: "Watch on YouTube" },
 ];
 

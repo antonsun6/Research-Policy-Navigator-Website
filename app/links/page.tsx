@@ -96,11 +96,6 @@ const CATEGORIES: LinkCategory[] = [
         description: "The PowerPoint deck used in our final presentation video.",
       },
       {
-        title: "Final presentation slides (PDF)",
-        url: "/presentations/Nora-Final-Presentation.pdf",
-        description: "The same slides as a PDF.",
-      },
-      {
         title: "Midterm demo video",
         url: "https://www.youtube.com/watch?v=_PJUcRrzcuw",
         description: "Our Oct 13 Zoom demo of Nora's first two workflows to Jeanne Lovmo.",
