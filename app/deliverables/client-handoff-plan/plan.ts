@@ -181,17 +181,17 @@ export const ISSUES: { issue: string; status: StepStatus; note: string }[] = [
   {
     issue: "CloudApps project and database",
     status: "Waiting on Client",
-    note: "Your team is setting up the CloudApps project (target: Mon, Nov 16). We need to know whether ITS offers PostgreSQL with pgvector or whether we run our own database container.",
+    note: "Your team owns hosting and sets up the CloudApps project as part of the handoff; it wasn't set up during the semester. Still to decide on your side: whether ITS offers PostgreSQL with pgvector, or Nora runs its own database container.",
   },
   {
     issue: "Where the code will live",
     status: "In Progress",
-    note: "Agreed at our Nov 10 meeting to hand over GitHub early next week. We need the account or UNC organization to transfer it to.",
+    note: "The GitHub repository transfers to UNC Research at the handoff meeting on Tue, Dec 8. Until then it stays public at its current address, and GitHub redirects old links after the transfer.",
   },
   {
     issue: "UNC single sign-on",
-    status: "In Progress",
-    note: "Requested from ITS; a reply has come in. Production can't open to researchers without it, so this is the biggest risk (see the fallback below).",
+    status: "Waiting on Client",
+    note: "Requested from ITS, who replied on Nov 15 with what they need to register Nora: its entityID, ACS URL and certificates. Those depend on the production hostname in your CloudApps project, so registration waits on that project. Production can't open to researchers without it (see the fallback below).",
   },
   {
     issue: "AI service approval",
@@ -216,7 +216,7 @@ export const ISSUES: { issue: string; status: StepStatus; note: string }[] = [
 ];
 
 export const FALLBACK =
-  "If UNC single sign-on isn't ready by the end of the semester, we'll deliver Nora in the same CloudApps project as a **pilot** (`ENVIRONMENT` set to something other than `production`) with the demo login and only public policies, so your team can still use and evaluate it. Switching it to UNC sign-on later is a settings change plus the sign-in step above, which we'll document step by step.";
+  "UNC single sign-on wasn't ready by the end of the semester, so Nora is handed off as a **pilot**: it runs with the demo login and only public policies (`ENVIRONMENT` set to something other than `production`), so your team can use and evaluate it, on a laptop now and in your CloudApps project once it exists. Switching it to UNC sign-on later is a settings change plus the sign-in step above.";
 
 // ---------------------------------------------------------------------------
 // Execution timeline (Anton coordinates the handoff)
@@ -224,43 +224,62 @@ export const FALLBACK =
 export const TIMELINE: { when: string; step: string; owner: string; status: StepStatus }[] = [
   { when: "Thu, Nov 12", step: "Draft this plan and review it with our coach", owner: "Anton", status: "Done" },
   { when: "Sun, Nov 15", step: "Finish the MVP and the formal submission", owner: "Everyone", status: "Done" },
-  { when: "With the handoff", step: "Client's CloudApps project ready. The client's team owns hosting and sets this up as part of the handoff", owner: "Client's team", status: "Waiting on Client" },
-    { when: "Thu, Nov 19", step: "Steering Group demo", owner: "Everyone", status: "Done" },
+  { when: "Thu, Nov 19", step: "Steering Group demo", owner: "Everyone", status: "Done" },
   { when: "Tue, Nov 24", step: "Present Nora to Quinton Johnson and plan the handoff with him and Jeanne", owner: "Everyone", status: "Done" },
   { when: "Thu, Dec 3", step: "Technical review with the Steering Group's tech experts: hosting, deployment, SSO, testing and management", owner: "Everyone", status: "Done" },
-  { when: "After handoff", step: "Deploy Nora in the client's CloudApps project, with the production policy loading step, following our setup guide", owner: "Client's team", status: "Waiting on Client" },
-  { when: "Week of Nov 23", step: "Record the how-to videos", owner: "Video owners below", status: "Not Started" },
+  { when: "Nov 15 – Dec 7", step: "Record the how-to videos (below), and write step-by-step setup instructions", owner: "Everyone", status: "Done" },
   { when: "Tue, Dec 8", step: "Handoff meeting: install, verify with the checklist, make the first admins, walk through the videos", owner: "Everyone, with Jeanne and her team", status: "Not Started" },
   { when: "Tue, Dec 8", step: "Transfer the GitHub repository to UNC Research", owner: "Jerry (repository owner) and Anton", status: "Not Started" },
   { when: "After the meeting", step: "Email the client the links to this guide, the repository and the videos", owner: "Anton", status: "Not Started" },
+  { when: "After handoff", step: "Set up the CloudApps project; the client's team owns hosting", owner: "Client's team", status: "Waiting on Client" },
+  { when: "After handoff", step: "Deploy Nora in the CloudApps project, with the production policy loading step, following our setup guide", owner: "Client's team", status: "Waiting on Client" },
 ];
 
 // ---------------------------------------------------------------------------
 // Videos (recorded at the end, on Zoom; linked here and emailed to the client)
 
-export const VIDEOS: { title: string; audience: string; covers: string; owner: string }[] = [
+export type VideoLink = { label: string; href: string };
+
+const FINAL_VIDEO = "https://youtu.be/fm2RD6Y5J54";
+const MVP_VIDEO = "https://www.youtube.com/watch?v=ZDu8ulMhtOQ";
+const SETUP_VIDEO = "https://www.youtube.com/watch?v=oj2R8gpDwOo";
+
+export const VIDEOS: {
+  title: string;
+  audience: string;
+  covers: string;
+  status: "Recorded" | "Waiting on Client";
+  links: VideoLink[];
+  note?: string;
+}[] = [
   {
     title: "Using Nora as a researcher",
     audience: "Researchers, and the Link for training",
-    covers: "Signing in; browsing topics and tags; searching; asking a question and reading the citations, confidence and referral; feedback; saved items; FAQs.",
-    owner: "Adithi",
+    covers: "Signing in; browsing topics and tags; searching; asking a question and reading the citations and referral; feedback; saved items; FAQs.",
+    status: "Recorded",
+    links: [
+      { label: "Researcher walkthrough (final presentation, 5:05)", href: `${FINAL_VIDEO}?t=305` },
+      { label: "MVP demo video", href: MVP_VIDEO },
+    ],
   },
   {
     title: "Managing Nora as an admin",
     audience: "Jeanne and other admins",
-    covers: "Adding a policy by its Repository link, reviewing and publishing drafts, editing topics and tags, archiving, writing FAQs, and reading and exporting the dashboard.",
-    owner: "Jerry",
+    covers: "The analytics dashboard and CSV export, the Policy Library, adding a policy by its Repository link, reviewing and publishing drafts, archiving, and writing FAQs.",
+    status: "Recorded",
+    links: [
+      { label: "Admin walkthrough (final presentation, 7:49)", href: `${FINAL_VIDEO}?t=469` },
+      { label: "MVP demo video", href: MVP_VIDEO },
+    ],
   },
   {
-    title: "Setting up Nora on Carolina CloudApps",
-    audience: "The client's CloudApps admin",
-    covers: "Every step in the setup section above, from building the containers to checking that it works, plus how to install an update later.",
-    owner: "Andy",
-  },
-  {
-    title: "Getting started as a developer",
-    audience: "A future COMP 523 team or UNC developer",
-    covers: "Running Nora on a laptop, where the code and docs are, how to make and test a change, and the design document.",
-    owner: "Anton",
+    title: "Setting up and running Nora",
+    audience: "A future COMP 523 team, a UNC developer, or anyone trying Nora",
+    covers: "Installing Docker, downloading the code, starting Nora, the first-start wait, and signing in with the demo accounts. The video has no narration; the written steps explain each part.",
+    status: "Recorded",
+    links: [
+      { label: "Setup video", href: SETUP_VIDEO },
+      { label: "Written setup steps", href: "/deliverables/code#setup" },
+    ],
   },
 ];

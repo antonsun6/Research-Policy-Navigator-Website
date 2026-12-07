@@ -38,12 +38,12 @@ const AFTER: string[] = [
   "**Until the semester ends**, email us with any questions (contacts are on our [Team page](/team)).",
 ];
 
-function Badge({ status }: { status: StepStatus }) {
+function Badge({ status, label }: { status: StepStatus; label?: string }) {
   return (
     <span
       className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium ${STEP_STYLES[status]}`}
     >
-      {status}
+      {label ?? status}
     </span>
   );
 }
@@ -303,7 +303,7 @@ export default function ClientHandoffPlanPage() {
         <Section
           n={8}
           title="How-to videos for the client"
-          intro="We'll record these at the end of the semester on Zoom (talking and screen-sharing Nora), host them permanently, link them on this page, and email the links to the client at the handoff. Several short videos, one per audience, are easier to follow than one long one."
+          intro="One video per audience, linked here and emailed to the client at the handoff. The researcher and admin walkthroughs are parts of our final presentation and MVP demo videos."
         >
           <div className="grid gap-3 sm:grid-cols-2">
             {VIDEOS.map((v, i) => (
@@ -313,16 +313,35 @@ export default function ClientHandoffPlanPage() {
                     <span className="mr-1.5 text-[var(--carolina-ink)]">{i + 1}.</span>
                     {v.title}
                   </h4>
-                  <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500">
-                    Not recorded
-                  </span>
+                  <Badge
+                    status={v.status === "Recorded" ? "Done" : "Waiting on Client"}
+                    label={v.status}
+                  />
                 </div>
-                <p className="mt-1 text-xs text-[var(--foreground)]/55">
-                  For: {v.audience} · Owner: {v.owner}
-                </p>
+                <p className="mt-1 text-xs text-[var(--foreground)]/55">For: {v.audience}</p>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--foreground)]/80">
                   {v.covers}
                 </p>
+                {v.note && (
+                  <p className="mt-2 text-xs font-medium text-amber-700">{v.note}</p>
+                )}
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {v.links.map((link) => {
+                    const external = !link.href.startsWith("/");
+                    return (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}
+                        className="rounded-full card-surface px-3 py-1 text-xs font-medium text-[var(--navy)] transition-colors hover:border-[var(--carolina)]"
+                      >
+                        {link.label}
+                        <span className="ml-1 text-[var(--carolina)]">{external ? "↗" : "→"}</span>
+                      </a>
+                    );
+                  })}
+                </div>
               </div>
             ))}
           </div>
