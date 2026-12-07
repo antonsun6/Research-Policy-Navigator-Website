@@ -1,5 +1,6 @@
 import SectionHeading from "@/components/SectionHeading";
 import { STATUS_STYLES, findDeliverable } from "@/lib/deliverables";
+import MidtermPlanNote from "@/components/MidtermPlanNote";
 import Diagram from "./Diagram";
 
 type Owner = "Ours" | "Existing (UNC)" | "Third-party";
@@ -97,6 +98,12 @@ export default function ArchitectureDiagramPage() {
           with retrieval-augmented generation (RAG): it finds the relevant
           policy passages first, then has an LLM write an answer from them.
         </p>
+        <MidtermPlanNote>
+          The final system follows this shape, with one change: embeddings are computed by a model
+          that runs inside the API container (BAAI/bge-small-en-v1.5), not by a third-party API.
+          Only the LLM that writes answers is external, behind a swappable interface (OpenAI for our
+          MVP), and its provider still needs UNC&apos;s approval.
+        </MidtermPlanNote>
       </div>
 
       <section className="flex flex-col gap-4">

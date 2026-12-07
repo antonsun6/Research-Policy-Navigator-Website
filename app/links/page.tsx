@@ -67,6 +67,12 @@ const CATEGORIES: LinkCategory[] = [
           "Nora's final code as one package. Install steps are in its README and on the Code deliverable page.",
       },
       {
+        title: "Setup video",
+        url: "https://www.youtube.com/watch?v=oj2R8gpDwOo",
+        description:
+          "Downloading, installing and running Nora on one computer (no narration; the written steps are on the Code page).",
+      },
+      {
         title: "Team website repository",
         url: "https://github.com/antonsun6/Research-Policy-Navigator-Website",
         description: "GitHub repository for this website.",

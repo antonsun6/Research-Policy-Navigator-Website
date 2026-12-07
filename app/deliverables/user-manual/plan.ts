@@ -272,6 +272,7 @@ export const SCHEDULE: Table = {
 const REPO = "https://github.com/jerrywen2005/Nora-Research-Policy-Navigator";
 const VIDEO = "https://youtu.be/fm2RD6Y5J54";
 const MVP_VIDEO = "https://www.youtube.com/watch?v=ZDu8ulMhtOQ";
+const SETUP_VIDEO_URL = "https://www.youtube.com/watch?v=oj2R8gpDwOo";
 
 export type Guide = {
   id: string;
@@ -326,6 +327,7 @@ export const GUIDES: Guide[] = [
       "The full, step-by-step instructions are in the Client Handoff Plan and the repository's deployment doc, and we'll walk through them with your team at the Dec 8 handoff.",
     ],
     links: [
+      { label: "Watch the setup video", href: SETUP_VIDEO_URL },
       { label: "Client Handoff Plan: setup steps", href: "/deliverables/client-handoff-plan" },
       { label: "Deployment doc (GitHub)", href: `${REPO}/blob/dev/docs/deployment.md` },
     ],
@@ -335,11 +337,12 @@ export const GUIDES: Guide[] = [
     title: "Getting Started for Developers",
     audience: "A future COMP 523 team or UNC developer",
     steps: [
-      "Install Docker, get the code, and run `docker compose up --build`; sign in as `researcher1` or `admin1` at http://localhost:5173.",
+      "Install Docker Desktop, download and unzip the code, and run `docker compose up --build` in that folder. **The first start takes 2 to 5 minutes**; wait until the terminal shows `Application startup complete`, then sign in as `researcher1` or `admin1` at http://localhost:5173. The Code page has every step in detail, what to expect while you wait, and fixes for common problems.",
       "The README covers running without Docker and the test and lint commands. `docs/` holds the API contract, database schema, auth, RAG pipeline, roadmap and decision log, and the Design Document explains the architecture.",
     ],
     links: [
-      { label: "Code: download and install", href: "/deliverables/code" },
+      { label: "Step-by-step setup instructions", href: "/deliverables/code#setup" },
+      { label: "Watch the setup video", href: SETUP_VIDEO_URL },
       { label: "Design Document", href: "/deliverables/design-document" },
     ],
   },
