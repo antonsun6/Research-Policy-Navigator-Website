@@ -265,3 +265,75 @@ export const SCHEDULE: Table = {
     ],
   ],
 };
+
+// ---------------------------------------------------------------------------
+// Part 2: the guides themselves. Text supports the inline **bold** and `code` markup.
+
+const REPO = "https://github.com/jerrywen2005/Nora-Research-Policy-Navigator";
+const VIDEO = "https://youtu.be/fm2RD6Y5J54";
+
+export type Guide = {
+  id: string;
+  title: string;
+  audience: string;
+  steps: string[];
+  links: { label: string; href: string }[];
+};
+
+export const GUIDES: Guide[] = [
+  {
+    id: "researcher-guide",
+    title: "Getting Started for Researchers",
+    audience: "Faculty, staff and students looking for research policy guidance",
+    steps: [
+      "**Sign in** with your Onyen. You land on the researcher home, with **Browse**, **Search** and **Ask** side by side.",
+      "**Browse:** pick one of the nine topics, then narrow it with a subtopic tag. Open a document to see its summary, the subtopics it maps to, the responsible office and its contacts, related policies, and a link to the official policy.",
+      "**Search:** type a keyword or phrase (for example, `survey`) to list matching policies, each with its official link.",
+      "**Ask:** type a question in plain language. Nora answers briefly from the policy repository, with numbered citations to the policies it used and the offices to contact. If the policies can't support a confident answer, Nora says so and tells you which office to contact instead of guessing.",
+      "Answers are **general information, not a compliance determination**. Follow the cited policy and contact the office for a decision.",
+      "Rate an answer **helpful** or **not helpful**, and **save** answers and documents to find them later under **Saved**. Common questions answered by UNC Research are under **FAQs**.",
+    ],
+    links: [{ label: "Watch the researcher walkthrough (5:05 in our final video)", href: `${VIDEO}?t=305` }],
+  },
+  {
+    id: "admin-guide",
+    title: "Administrator User Guide",
+    audience: "UNC Research staff who manage Nora's content",
+    steps: [
+      "**Overview** shows the analytics for a date range (7, 30 or 90 days, or an earlier month): active users, questions, searches, topic and policy views, questions Nora couldn't answer, and ratings. Below are questions by topic, outcomes, the most viewed topics and policies, and the most asked questions, which are good FAQ candidates. **Export** downloads it all as CSV. Researchers are only ever counted, never shown individually.",
+      "**Policy Library** lists every policy. Search it, sort it, and filter it by status (draft, published, archived) or topic. Open a policy to edit its topic, subtopic tags, office and background text.",
+      "**Content Management** adds a policy by its Research Policy Repository link. It arrives as a **draft**; review it, then **publish** it to make it visible to researchers.",
+      "**Archive** a policy to hide it without losing it. An archived policy can be restored to a draft, or **permanently deleted**, which asks for confirmation. Nothing is deleted silently.",
+      "**FAQs:** write a question and answer, choose its topic and any policies it cites, set its display order, and publish it to show it on the FAQ page and its topic page.",
+    ],
+    links: [{ label: "Watch the admin walkthrough (7:49 in our final video)", href: `${VIDEO}?t=469` }],
+  },
+  {
+    id: "deployment-guide",
+    title: "Deployment and Operations Guide",
+    audience: "The client's Carolina CloudApps administrator",
+    steps: [
+      "Nora runs as two Docker images (backend and frontend) plus PostgreSQL with pgvector. Every setting is an environment variable, and the images run as non-root on OpenShift.",
+      "First install: build the images, set the environment, then run the three one-time commands in the backend (`alembic upgrade head`, load the policies, and index them for Ask), and make the first admin.",
+      "Updates: rebuild both images from GitHub, then run `alembic upgrade head`.",
+      "The full, step-by-step instructions are in the Client Handoff Plan and the repository's deployment doc, and we'll walk through them with your team at the Dec 8 handoff.",
+    ],
+    links: [
+      { label: "Client Handoff Plan: setup steps", href: "/deliverables/client-handoff-plan" },
+      { label: "Deployment doc (GitHub)", href: `${REPO}/blob/dev/docs/deployment.md` },
+    ],
+  },
+  {
+    id: "developer-guide",
+    title: "Getting Started for Developers",
+    audience: "A future COMP 523 team or UNC developer",
+    steps: [
+      "Install Docker, get the code, and run `docker compose up --build`; sign in as `researcher1` or `admin1` at http://localhost:5173.",
+      "The README covers running without Docker and the test and lint commands. `docs/` holds the API contract, database schema, auth, RAG pipeline, roadmap and decision log, and the Design Document explains the architecture.",
+    ],
+    links: [
+      { label: "Code: download and install", href: "/deliverables/code" },
+      { label: "Design Document", href: "/deliverables/design-document" },
+    ],
+  },
+];

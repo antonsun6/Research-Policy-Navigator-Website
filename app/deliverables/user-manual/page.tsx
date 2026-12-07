@@ -1,9 +1,9 @@
-import EmptyState from "@/components/EmptyState";
 import SectionHeading from "@/components/SectionHeading";
 import { STATUS_STYLES, findDeliverable } from "@/lib/deliverables";
 import { Inline } from "../design-document/Markdown";
 import {
   DOCS_BY_USER,
+  GUIDES,
   LOCATIONS,
   PLAN_META,
   PURPOSE,
@@ -206,12 +206,41 @@ export default function UserManualPage() {
 
       <section className="flex flex-col gap-6">
         <SectionHeading>Part 2: Guides and Videos</SectionHeading>
-        <EmptyState>
-          Coming soon: the Getting Started guide, Administrator User Guide,
-          Deployment &amp; Operations Guide, and how-to videos, delivered with
-          the final code.
-        </EmptyState>
+        <p className="mx-auto max-w-2xl text-center text-sm text-[var(--foreground)]/70">
+          The guides for each kind of user. Our final presentation video walks through every
+          researcher and admin feature, and the links below jump to each part.
+        </p>
       </section>
+
+      {GUIDES.map((guide, i) => (
+        <Card key={guide.id} n={i + 7} id={guide.id} title={guide.title}>
+          <p className="text-sm text-[var(--foreground)]/60">For: {guide.audience}</p>
+          <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm leading-relaxed text-[var(--foreground)]/80 marker:text-[var(--carolina-ink)]">
+            {guide.steps.map((step) => (
+              <li key={step} className="pl-1">
+                <Inline text={step} />
+              </li>
+            ))}
+          </ol>
+          <div className="flex flex-wrap gap-2">
+            {guide.links.map((link) => {
+              const external = !link.href.startsWith("/");
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  className="rounded-full card-surface px-3 py-1.5 text-sm font-medium text-[var(--navy)] transition-colors hover:border-[var(--carolina)]"
+                >
+                  {link.label}
+                  <span className="ml-1 text-[var(--carolina)]">{external ? "↗" : "→"}</span>
+                </a>
+              );
+            })}
+          </div>
+        </Card>
+      ))}
     </div>
   );
 }
