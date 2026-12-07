@@ -335,3 +335,83 @@ export const IDEAL_PLAN: PlanSection[] = [
     ],
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Part 2: what we actually test. Facts come from Nora's repository (CI workflow, tests, docs/rag.md
+// and docs/frontend.md) as of the final code.
+
+export const ACTUAL_PLAN_INTRO =
+  "This is the testing Nora gets: automated tests on every change, an answer-quality evaluation, a full accessibility pass, and acceptance by the client at each demo and at handoff. The tests live in the repository with the code.";
+
+export const ACTUAL_PLAN: PlanSection[] = [
+  {
+    id: "actual-automated",
+    title: "Automated Unit and Integration Tests",
+    intro: "Written by the developer of each feature, in the same pull request as the code.",
+    items: [
+      {
+        title: "Backend (pytest)",
+        text: "About 230 tests in backend/tests cover every API route, auth and role checks, the content lifecycle (draft, publish, archive, confirmed delete), analytics and the RAG pipeline. They run against a real PostgreSQL + pgvector database that the tests migrate themselves, and CI fails below 100% line coverage.",
+      },
+      {
+        title: "No real AI calls",
+        text: "The LLM and the embedding model sit behind interfaces with fake implementations, so tests are fast, free and repeatable, and never send data to an AI provider.",
+      },
+      {
+        title: "Frontend (Vitest + React Testing Library)",
+        text: "19 test files next to the code they cover: Ask and its answer card, feedback and saving, the Markdown renderer, the topic, tag, document, FAQ and Saved pages, and every admin page (overview dashboard, Policy Library, Content Management, document editor, FAQ list and editor). ESLint and the TypeScript type-check run with every build.",
+      },
+    ],
+  },
+  {
+    id: "actual-ci",
+    title: "Continuous Integration",
+    intro: "GitHub Actions runs all of this on every push and pull request.",
+    items: [
+      { title: "Backend job", text: "Ruff lint and format check, Alembic migrations applied to a fresh database, then pytest with the 100% coverage gate." },
+      { title: "Frontend job", text: "npm ci, lint, the Vitest suite, then the type-check and production build." },
+      { title: "Image job", text: "Builds the backend image and the production frontend image (non-root nginx on port 8080), the same images CloudApps runs." },
+      { title: "Branch rules", text: "Pull requests into dev must come from a correctly named feature, fix, chore, docs, refactor or test branch." },
+    ],
+  },
+  {
+    id: "actual-quality",
+    title: "Answer-Quality Evaluation",
+    intro: "Run by Jerry after every change to retrieval, the prompt or the documents (python -m app.rag eval).",
+    items: [
+      { title: "Retrieval", text: "On our 20 answerable test questions over all 197 policies, hybrid search with the reranker puts an expected policy in the top 5 for 20 of 20." },
+      { title: "Referrals", text: "Off-topic and out-of-scope questions are checked to be referred rather than answered; the confidence gate was tuned on these results." },
+      { title: "The Link's questions", text: "We will rerun the evaluation on the Link's own sample questions when they provide them; their team can run it after handoff." },
+    ],
+  },
+  {
+    id: "actual-system",
+    title: "System and Accessibility Testing",
+    items: [
+      { title: "End to end", text: "Each workflow's backend and frontend owners test it together on the full Docker stack, with seed data and the researcher1 and admin1 demo accounts." },
+      { title: "Accessibility pass (Nov 15, Anton)", text: "All 17 pages checked at 375, 768 and 1440 px for sideways scrolling, with axe-core 4.10 against WCAG 2.1 A and AA (including color contrast), by keyboard for visible focus, and for UNC Research branding. No violations remained." },
+    ],
+  },
+  {
+    id: "actual-acceptance",
+    title: "Acceptance Testing: Who and When",
+    items: [
+      { title: "Jeanne Lovmo, Oct 13", text: "Zoom demo of sign-in with role-based views, and browsing and searching." },
+      { title: "Jeanne Lovmo, Nov 10", text: "Demo of Ask: a cited answer from the policy repository." },
+      { title: "The Steering Group, Nov 19", text: "Live demo of the full researcher experience, including subtopic tags." },
+      { title: "The Steering Group's tech experts, Dec 3", text: "Technical review of hosting, deployment, single sign-on, testing and management." },
+      { title: "Jeanne's team, Dec 8 handoff", text: "Install Nora together and verify it with the Client Handoff Plan's checklist. After that, the Link tests answers with its own questions before launch." },
+    ],
+  },
+  {
+    id: "actual-environments",
+    title: "Test Environments and Versions",
+    items: [
+      { title: "Local stack (every developer)", text: "Docker Compose: PostgreSQL 17 with pgvector (pgvector/pgvector:pg17), the backend on python:3.12-slim and the frontend on node:24-alpine, with seed data and the demo sign-in." },
+      { title: "CI", text: "GitHub Actions on ubuntu-latest with Python 3.12, Node 24 and a pgvector/pgvector:pg17 service container." },
+      { title: "Software versions", text: "FastAPI 0.115+, SQLAlchemy 2.0, Alembic, pytest 8.3+; React 19.2, React Router 7.18, TypeScript 6.0, Vite 8.3, Vitest 5.1; nginx-unprivileged 1.29 for the production frontend." },
+      { title: "Browsers", text: "Chrome for the accessibility pass, with responsive widths from 375 to 1440 px." },
+      { title: "Production", text: "Carolina CloudApps (OpenShift), tested by the client's team at handoff with the same images." },
+    ],
+  },
+];
