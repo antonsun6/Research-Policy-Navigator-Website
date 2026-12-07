@@ -1,4 +1,6 @@
+import MidtermPlanNote from "@/components/MidtermPlanNote";
 import SectionHeading from "@/components/SectionHeading";
+import { STATUS_STYLES as MILESTONE_STATUS_STYLES, findDeliverable } from "@/lib/deliverables";
 import {
   COMPONENTS,
   CONSTRAINTS,
@@ -45,15 +47,19 @@ function ExternalLink({
 }
 
 export default function PlatformSelectionPage() {
+  const milestone = findDeliverable("M6");
+
   return (
     <div className="flex flex-col gap-12">
       <div className="flex flex-col items-center gap-4">
         <div className="flex flex-wrap items-center justify-center gap-2">
           <span className="font-mono text-xs font-semibold text-[var(--carolina-ink)]">
-            M6
+            {milestone.id}
           </span>
-          <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-700">
-            In Progress
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${MILESTONE_STATUS_STYLES[milestone.status]}`}
+          >
+            {milestone.status}
           </span>
         </div>
         <h2 className="text-2xl font-semibold tracking-tight text-[var(--navy)]">
@@ -65,6 +71,12 @@ export default function PlatformSelectionPage() {
           the alternatives, then compared their trade-offs and made a
           selection. This milestone feeds into our design document (D2).
         </p>
+        <MidtermPlanNote>
+          The two decisions still open here were settled during the build. The embedding model is
+          BAAI/bge-small-en-v1.5, run locally inside the backend, so no text leaves the server to be
+          embedded. The LLM sits behind one provider interface that works with any OpenAI-compatible
+          API; our MVP used OpenAI, and the final provider still needs UNC&apos;s approval.
+        </MidtermPlanNote>
         <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-[var(--foreground)]/60">
           {(["Selected", "Proposed", "Open"] as const).map((s) => (
             <span key={s} className="flex items-center gap-2">
