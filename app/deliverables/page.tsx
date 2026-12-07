@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FinalPresentationVideo from "@/components/FinalPresentationVideo";
 import SectionHeading from "@/components/SectionHeading";
 import {
   DELIVERABLES,
@@ -57,6 +58,25 @@ export default function DeliverablesPage() {
           formal deliverables.
         </p>
         <DeliverableList items={MILESTONES} />
+      </section>
+
+      <section id="presentations" className="flex scroll-mt-24 flex-col gap-6">
+        <SectionHeading>Presentations</SectionHeading>
+        <p className="mx-auto max-w-2xl text-center text-sm text-[var(--foreground)]/70">
+          Our final demo presentation video and the slides shown in it, plus
+          the slide deck we used for our earlier class presentations.
+        </p>
+        <FinalPresentationVideo />
+        <p className="text-center text-sm text-[var(--foreground)]/70">
+          <a
+            href="https://docs.google.com/presentation/d/1GuRE6Fun3bqSqhxmSSWdqnYrIDVIcVi9l0g0fTJ22U4/edit?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[var(--carolina-ink)] underline underline-offset-2"
+          >
+            Earlier class presentation slides (Google Slides) ↗
+          </a>
+        </p>
       </section>
     </div>
   );

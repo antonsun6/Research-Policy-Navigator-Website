@@ -76,6 +76,16 @@ const CATEGORIES: LinkCategory[] = [
         description: "Our Google Slides deck for class presentations.",
       },
       {
+        title: "Final presentation video",
+        url: "https://youtu.be/fm2RD6Y5J54",
+        description: "Our COMP 523 final demo presentation of Nora.",
+      },
+      {
+        title: "Final presentation slides",
+        url: "/presentations/Nora-Final-Presentation.pdf",
+        description: "The slides used in our final presentation video (PDF).",
+      },
+      {
         title: "Website demo video",
         url: "https://www.youtube.com/watch?v=_PJUcRrzcuw",
         description: "A video walkthrough of this team website.",
