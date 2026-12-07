@@ -222,14 +222,16 @@ export const FALLBACK =
 // Execution timeline (Anton coordinates the handoff)
 
 export const TIMELINE: { when: string; step: string; owner: string; status: StepStatus }[] = [
-  { when: "Thu, Nov 12", step: "Draft this plan and review it with our coach", owner: "Anton", status: "In Progress" },
-  { when: "Sun, Nov 15", step: "Finish the MVP and the formal submission", owner: "Everyone", status: "In Progress" },
+  { when: "Thu, Nov 12", step: "Draft this plan and review it with our coach", owner: "Anton", status: "Done" },
+  { when: "Sun, Nov 15", step: "Finish the MVP and the formal submission", owner: "Everyone", status: "Done" },
   { when: "Mon, Nov 16", step: "Client's CloudApps project ready", owner: "Client's team", status: "Waiting on Client" },
-  { when: "Week of Nov 16", step: "Transfer the GitHub repository to UNC Research", owner: "Jerry (repository owner) and Anton", status: "Not Started" },
-  { when: "Thu, Nov 19", step: "Steering Group demo", owner: "Everyone", status: "Not Started" },
+    { when: "Thu, Nov 19", step: "Steering Group demo", owner: "Everyone", status: "Done" },
+  { when: "Tue, Nov 24", step: "Present Nora to Quinton Johnson and plan the handoff with him and Jeanne", owner: "Everyone", status: "Done" },
+  { when: "Thu, Dec 3", step: "Technical review with the Steering Group's tech experts: hosting, deployment, SSO, testing and management", owner: "Everyone", status: "Done" },
   { when: "Week of Nov 23", step: "Test deployment in the client's CloudApps project, with the production policy loading step", owner: "Andy (deployment) and Anton", status: "Not Started" },
   { when: "Week of Nov 23", step: "Record the how-to videos", owner: "Video owners below", status: "Not Started" },
-  { when: "By Wed, Dec 2", step: "Handoff meeting: install, verify with the checklist, make the first admins, walk through the videos", owner: "Everyone, with Jeanne and her team", status: "Not Started" },
+  { when: "Tue, Dec 8", step: "Handoff meeting: install, verify with the checklist, make the first admins, walk through the videos", owner: "Everyone, with Jeanne and her team", status: "Not Started" },
+  { when: "Tue, Dec 8", step: "Transfer the GitHub repository to UNC Research", owner: "Jerry (repository owner) and Anton", status: "Not Started" },
   { when: "After the meeting", step: "Email the client the links to this guide, the repository and the videos", owner: "Anton", status: "Not Started" },
 ];
 

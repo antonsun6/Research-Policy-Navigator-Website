@@ -107,6 +107,30 @@ const EXTRA_EVENTS: TimelineEvent[] = [
     title: "Steering Group showcase",
     type: "event",
   },
+  {
+    date: "2026-11-24",
+    time: "3:00 PM",
+    title: "Meeting with Jeanne Lovmo and Quinton Johnson",
+    type: "client",
+  },
+  {
+    date: "2026-12-03",
+    time: "3:00 PM",
+    title: "Technical review with the Steering Group's tech experts",
+    type: "client",
+  },
+  {
+    date: "2026-12-06",
+    time: "11:59 PM",
+    title: "Final presentation and team website due",
+    type: "event",
+  },
+  {
+    date: "2026-12-08",
+    time: "TBD",
+    title: "Client handoff meeting and repository transfer",
+    type: "event",
+  },
 ];
 
 function addDays(date: string, days: number): string {
@@ -144,6 +168,8 @@ function buildTimeline(): TimelineEvent[] {
       date <= SCHEDULE_END;
       date = addDays(date, series.everyWeeks * 7)
     ) {
+      // A one-off meeting of the same type on that date replaces the regular one.
+      if (EXTRA_EVENTS.some((e) => e.date === date && e.type === series.type)) continue;
       events.push({
         date,
         time: series.time,

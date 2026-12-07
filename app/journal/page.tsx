@@ -31,6 +31,36 @@ const TYPE_STYLES: Record<MeetingType, { label: string; badge: string }> = {
 // entries are shown newest first.
 const ENTRIES: JournalEntry[] = [
   {
+    date: "2026-12-03",
+    type: "client",
+    title: "Technical review with the Steering Group's tech experts",
+    summary:
+      "Reviewed Nora's handoff with the Steering Group's technical experts: the client's team hosting and deploying it, UNC single sign-on, testing, and running and managing it after the semester.",
+    keyPoints: [
+      "The client's team will host and deploy Nora on Carolina CloudApps.",
+      "Covered UNC single sign-on, testing, deployment, hosting and ongoing management.",
+      "Our second meeting in a row spent on handoff logistics.",
+    ],
+    actionItems: [
+      { owner: "Everyone", task: "Hold the handoff meeting and transfer the repository on Tue, Dec 8." },
+    ],
+  },
+  {
+    date: "2026-11-24",
+    type: "client",
+    title: "Nora overview for Quinton Johnson",
+    summary:
+      "Met with Jeanne Lovmo and her manager, Quinton Johnson, to present the project to him and discuss the handoff logistics.",
+    keyPoints: ["Presented Nora and its status to Quinton.", "Discussed handoff logistics."],
+  },
+  {
+    date: "2026-11-19",
+    type: "client",
+    title: "Steering Group showcase",
+    summary:
+      "Demoed Nora live to the client's research compliance Steering Group: the end-to-end researcher experience, including subtopic tags. The demo wasn't recorded.",
+  },
+  {
     date: "2026-11-11",
     type: "team",
     title: "MVP work split",
