@@ -61,6 +61,12 @@ const CATEGORIES: LinkCategory[] = [
         description: "GitHub repository for Nora.",
       },
       {
+        title: "Download the code (.zip)",
+        url: "https://github.com/jerrywen2005/Nora-Research-Policy-Navigator/archive/refs/heads/dev.zip",
+        description:
+          "Nora's final code as one package. Install steps are in its README and on the Code deliverable page.",
+      },
+      {
         title: "Team website repository",
         url: "https://github.com/antonsun6/Research-Policy-Navigator-Website",
         description: "GitHub repository for this website.",

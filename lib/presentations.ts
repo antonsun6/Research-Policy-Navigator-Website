@@ -36,6 +36,22 @@ export const PRESENTATIONS: Presentation[] = [
     links: [],
   },
   {
+    date: "Sun, Nov 15, 2026",
+    title: "MVP video demo",
+    audience: "Our coach, Vinir Rai (recorded on Zoom)",
+    summary:
+      "Our formal MVP demo video, recorded on Zoom and sent to our coach: a walkthrough of Nora's workflows and the requirements we built.",
+    links: [{ label: "Video (YouTube)", href: "https://www.youtube.com/watch?v=ZDu8ulMhtOQ" }],
+  },
+  {
+    date: "Thu, Nov 12, 2026",
+    title: "MVP demo",
+    audience: "Our coach, Vinir Rai (live on a call)",
+    summary:
+      "A live demo of the MVP, which had to have every functional requirement and at least 75% of the non-functional requirements working, checked off against the requirements checklist on this site. It was demoed live on the call and wasn't recorded.",
+    links: [{ label: "Requirements checklist", href: "/checklist" }],
+  },
+  {
     date: "Mon, Nov 2, 2026",
     title: "Tech talk: Retrieval-Augmented Generation (RAG)",
     audience: "COMP 523",
