@@ -41,6 +41,10 @@ const ENTRIES: JournalEntry[] = [
       "Covered UNC single sign-on, testing, deployment, hosting and ongoing management.",
       "Our second meeting in a row spent on handoff logistics.",
     ],
+    decisions: [
+      "The client will continue Nora with another COMP 523 team next semester.",
+      "The client's team hosts Nora, so setting up CloudApps and deploying there is theirs to do as part of the handoff.",
+    ],
     actionItems: [
       { owner: "Everyone", task: "Hold the handoff meeting and transfer the repository on Tue, Dec 8." },
     ],
