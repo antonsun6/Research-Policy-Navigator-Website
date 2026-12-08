@@ -2,7 +2,7 @@
 // paste the new README between the backticks (escape ` as \` and ${ as \${)
 // and update README_COMMIT.
 
-export const README_COMMIT = { sha: "60fa742", date: "2026-10-29" };
+export const README_COMMIT = { sha: "37c5749", date: "2026-12-07" };
 
 export const README = `# UNC Research Policy Navigator
 
@@ -24,6 +24,32 @@ Design docs, the roadmap and the decision log are in [docs/](docs/README.md).
 | Database | PostgreSQL 17 + pgvector |
 | Deployment | Docker images, targeting Carolina CloudApps (OpenShift) |
 
+## Download and install
+
+1. **Install the prerequisite.** For Option A below you only need
+   [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Mac or Windows) or Docker
+   Engine with the Compose plugin (Linux). Start it before continuing. Option B also needs
+   Python 3.12 and Node.js 24.
+2. **Get the code.** Either download the package,
+   [Nora-Research-Policy-Navigator-dev.zip](https://github.com/jerrywen2005/Nora-Research-Policy-Navigator/archive/refs/heads/dev.zip),
+   and unzip it (double-click it on Mac or Windows, or run \`unzip\` on Linux), or clone the
+   repository:
+
+   \`\`\`sh
+   git clone https://github.com/jerrywen2005/Nora-Research-Policy-Navigator.git
+   \`\`\`
+
+   The final code is on \`dev\`, the default branch.
+3. **Open a terminal in the unzipped or cloned folder** (the one that contains
+   \`docker-compose.yml\`) and follow Option A.
+
+The first start takes a few minutes: it builds the images, sets up the database, loads the
+policies and downloads the embedding model that indexes them for Ask. Later starts are much
+faster. Ports 5173, 8000 and 5432 must be free.
+
+Ask works without any account or key: it shows the matching policy sections. For AI-written
+answers, copy \`.env.example\` to \`.env\` and set the \`LLM_\` settings it describes.
+
 ## Running locally
 
 ### Option A: everything in Docker (easiest)
@@ -31,6 +57,8 @@ Design docs, the roadmap and the decision log are in [docs/](docs/README.md).
 \`\`\`sh
 docker compose up --build
 \`\`\`
+
+Wait until the backend log shows \`Application startup complete\`, then open the app.
 
 - App: http://localhost:5173
 - API docs: http://localhost:8000/api/docs
@@ -53,6 +81,7 @@ pip install -e "./backend[dev]"
 cd backend
 alembic upgrade head
 python -m app.seed                  # dummy users and data
+python -m app.rag                   # chunk and embed documents for Ask (first run downloads a model)
 uvicorn app.main:app --reload       # http://localhost:8000
 
 # Frontend (separate terminal)
@@ -78,7 +107,7 @@ Because the browser only talks to one origin, no CORS setup is needed.
 \`\`\`sh
 cd backend && pytest                            # 100% coverage required
 cd backend && ruff check . && ruff format --check .
-cd frontend && npm run lint && npm run build
+cd frontend && npm run lint && npm test && npm run build
 \`\`\`
 
 CI runs all of these, plus migrations and Docker builds, on every PR.
