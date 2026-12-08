@@ -1,6 +1,6 @@
-// Nora's detailed architecture (as built on dev, plus what's planned), drawn
-// in a 1120 x 790 coordinate space. Solid Carolina boxes are built; dashed
-// gray boxes are planned or belong to UNC or a third party.
+// Nora's detailed architecture as built on dev at handoff, drawn in a
+// 1120 x 790 coordinate space. Solid Carolina boxes are ours and built; dashed
+// gray boxes are not built (UNC SSO) or belong to UNC or a third party.
 
 const BUILT = "fill-[var(--carolina-soft)] stroke-[var(--carolina)]";
 const CHIP = "fill-white stroke-[var(--carolina)]";
@@ -145,13 +145,20 @@ function Pill({ x, y, w, label, planned }: { x: number; y: number; w: number; la
   );
 }
 
-const BUILT_TABLES = ["users", "offices", "topics", "documents", "document_topics"];
-const PLANNED_TABLES = [
+const TABLES = [
+  "users",
+  "offices",
+  "topics",
+  "documents",
+  "document_topics",
+  "tags",
+  "document_tags",
   "document_chunks",
+  "faqs",
+  "faq_documents",
   "questions",
   "question_citations",
   "feedback",
-  "faqs",
   "saved_items",
   "usage_events",
 ];
@@ -166,16 +173,17 @@ export default function ArchitectureDiagram() {
     >
       <title id="dd-arch-title">Nora detailed architecture</title>
       <desc id="dd-arch-desc">
-        In the user&apos;s browser, the React app (pages, routing and guards,
-        auth state, data access and an HTTP client) calls /api over HTTPS. A
-        web server (nginx in production, Vite in development) serves the app
-        and forwards /api to the FastAPI backend, whose layers are the app
-        factory and session middleware, routers, auth dependencies, Pydantic
-        schemas and SQLAlchemy models. The models read and write PostgreSQL
-        with pgvector, whose schema comes from Alembic migrations and whose
-        demo data comes from the seed script, copied by hand from the UNC
-        Policy Knowledge Base. UNC SSO, the RAG pipeline, AI models and
-        several tables are planned.
+        In the user&apos;s browser, the React app (researcher and admin pages,
+        routing and guards, auth state, data access and an HTTP client) calls
+        /api over HTTPS. A web server (nginx in production, Vite in
+        development) serves the app and forwards /api to the FastAPI backend,
+        whose layers are the app factory and session middleware, routers,
+        auth dependencies, Pydantic schemas, SQLAlchemy models and the RAG
+        pipeline. The RAG pipeline uses local embedding and reranker models
+        and an optional LLM API. Everything is stored in PostgreSQL with
+        pgvector, whose schema comes from Alembic migrations and whose
+        policies come from the Link&apos;s inventory of the UNC Policy
+        Knowledge Base. UNC SSO is not built; a mock login stands in for it.
       </desc>
       <defs>
         <marker
@@ -207,12 +215,12 @@ export default function ArchitectureDiagram() {
 
       <Box x={50} y={176} w={210} h={86} kind="chip" rx={8} />
       <T x={155} y={198} bold size={12}>Pages</T>
-      <T x={155} y={218} muted size={10.5} mono>researcher/: Home, Browse,</T>
-      <T x={155} y={234} muted size={10.5} mono>Topic, Search, Ask*, Document*</T>
-      <T x={155} y={250} muted size={10.5} mono>admin/: Overview (mockup)</T>
+      <T x={155} y={218} muted size={10.5} mono>researcher/: Browse, Search,</T>
+      <T x={155} y={234} muted size={10.5} mono>Ask, Document, FAQs, Saved…</T>
+      <T x={155} y={250} muted size={10.5} mono>admin/: Overview, Library, FAQs</T>
       <Chip x={50} y={274} w={210} h={56} title="Routing & guards" detail="App.tsx · RequireAuth/Role" />
       <Chip x={50} y={342} w={210} h={56} title="Auth state" detail="AuthProvider · useAuth()" />
-      <Chip x={50} y={410} w={210} h={56} title="Data access" detail="researcherApi.ts · authApi.ts" />
+      <Chip x={50} y={410} w={210} h={56} title="Data access" detail="researcherApi.ts · adminApi.ts" />
       <Box x={50} y={478} w={210} h={110} kind="chip" rx={8} />
       <T x={155} y={500} bold size={12}>HTTP client</T>
       <T x={155} y={520} muted size={10.5} mono>api/client.ts: fetch /api/…</T>
@@ -241,7 +249,7 @@ export default function ArchitectureDiagram() {
 
       <Box x={376} y={64} w={200} h={70} kind="planned" />
       <T x={476} y={92} bold size={12.5}>UNC Shibboleth SSO</T>
-      <T x={476} y={112} muted size={10.5}>planned · mock login today</T>
+      <T x={476} y={112} muted size={10.5}>not built · mock login today</T>
 
       <Box x={376} y={200} w={200} h={150} />
       <T x={476} y={226} bold size={13}>Web server</T>
@@ -264,30 +272,28 @@ export default function ArchitectureDiagram() {
       <Pill x={622} y={216} w={74} label="health" />
       <Pill x={702} y={216} w={74} label="auth" />
       <Pill x={782} y={216} w={76} label="mock auth" />
-      <Pill x={622} y={246} w={115} label="topics" />
-      <Pill x={743} y={246} w={115} label="documents" />
-      <Pill x={622} y={276} w={236} label="ask · admin (planned)" planned />
+      <Pill x={622} y={246} w={70} label="topics" />
+      <Pill x={698} y={246} w={84} label="documents" />
+      <Pill x={788} y={246} w={70} label="tags" />
+      <Pill x={622} y={276} w={140} label="ask · feedback · saved" />
+      <Pill x={768} y={276} w={90} label="faqs · admin" />
       <Chip x={614} y={318} w={252} h={56} title="Auth · app/auth" detail="get_current_user · require_role" />
       <Chip x={614} y={386} w={252} h={56} title="Schemas · app/schemas" detail="Pydantic = the API contract" />
       <Chip x={614} y={454} w={252} h={56} title="Models · app/models, db.py" detail="SQLAlchemy · get_session()" />
-      <Box x={614} y={522} w={252} h={88} kind="planned" rx={8} />
-      <T x={740} y={546} bold size={12} muted>RAG pipeline (planned)</T>
+      <Box x={614} y={522} w={252} h={88} kind="chip" rx={8} />
+      <T x={740} y={546} bold size={12}>RAG pipeline · app/rag</T>
       <T x={740} y={566} muted size={10.5}>chunk · embed · hybrid retrieve</T>
       <T x={740} y={582} muted size={10.5}>rerank · confidence gate</T>
-      <T x={740} y={598} muted size={10.5}>LLM answer with citations</T>
+      <T x={740} y={598} muted size={10.5}>LLM answer · citation check</T>
 
       {/* Database */}
       <path d="M900,74 a92,14 0 0 1 184,0 v330 a92,14 0 0 1 -184,0 z" strokeWidth={1.5} className={BUILT} />
       <path d="M900,74 a92,14 0 0 0 184,0" fill="none" strokeWidth={1.5} className="stroke-[var(--carolina)]" />
       <T x={992} y={112} bold size={13.5}>PostgreSQL 17</T>
       <T x={992} y={130} muted size={11}>+ pgvector</T>
-      <T x={992} y={156} bold size={10} accent>BUILT</T>
-      {BUILT_TABLES.map((t, i) => (
-        <T key={t} x={992} y={174 + i * 18} size={11} mono>{t}</T>
-      ))}
-      <T x={992} y={272} bold size={10} muted>PLANNED</T>
-      {PLANNED_TABLES.map((t, i) => (
-        <T key={t} x={992} y={290 + i * 18} size={11} mono muted>{t}</T>
+      <T x={992} y={154} bold size={10} accent>15 TABLES</T>
+      {TABLES.map((t, i) => (
+        <T key={t} x={992} y={172 + i * 15.5} size={10.5} mono>{t}</T>
       ))}
 
       <Box x={900} y={440} w={184} h={64} />
@@ -298,18 +304,18 @@ export default function ArchitectureDiagram() {
       <T x={992} y={548} bold size={12}>Seed data</T>
       <T x={992} y={566} muted size={10.5} mono>python -m app.seed</T>
       <T x={992} y={584} muted size={10.5}>2 demo users · 9 topics</T>
-      <T x={992} y={600} muted size={10.5}>16 public UNC policies</T>
+      <T x={992} y={600} muted size={10.5}>197 policies · 77 tags</T>
 
-      <Box x={600} y={648} w={280} h={76} kind="planned" />
-      <T x={740} y={674} bold size={12} muted>AI models (planned)</T>
-      <T x={740} y={694} muted size={10.5}>local embedding + reranker models</T>
-      <T x={740} y={712} muted size={10.5}>LLM: provider pending UNC approval</T>
+      <Box x={600} y={648} w={280} h={76} />
+      <T x={740} y={674} bold size={12}>AI models</T>
+      <T x={740} y={694} muted size={10.5}>embedding + reranker run locally</T>
+      <T x={740} y={712} muted size={10.5}>LLM: OpenAI-compatible API, optional</T>
 
       {/* ---- Content source ---- */}
       <Box x={20} y={648} w={330} h={92} kind="planned" rx={14} />
       <T x={185} y={676} bold size={12.5}>UNC Policy Knowledge Base</T>
       <T x={185} y={696} muted size={11}>policies.unc.edu · 9 research categories</T>
-      <T x={185} y={716} muted size={11}>copied by hand into research_policies.json</T>
+      <T x={185} y={716} muted size={11}>the Link&apos;s inventory · admins add by link</T>
 
       {/* ---- Flows ---- */}
       <Arrow d="M274,533 C318,533 330,330 372,330" internet both />
@@ -320,9 +326,9 @@ export default function ArchitectureDiagram() {
       <T x={882} y={474} muted size={9.5}>SQL</T>
       <Arrow d="M992,440 L992,422" />
       <Arrow d="M1084,567 H1096 V240 H1088" />
-      <Arrow d="M740,610 L740,644" faint both />
+      <Arrow d="M740,610 L740,644" both />
       <Arrow d="M350,700 H376 V746 H992 V614" faint />
-      <T x={680} y={740} muted size={10.5}>curated by hand, no live sync</T>
+      <T x={680} y={740} muted size={10.5}>curated by the Link, no live sync</T>
     </svg>
   );
 }

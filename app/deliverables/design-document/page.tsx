@@ -21,7 +21,6 @@ import {
   NOT_DONE,
   OPEN_QUESTIONS,
   PDF_PATH,
-  PLANNED_TABLES,
   REPO,
   REPO_BRANCH,
   REPO_DOCS,
@@ -37,7 +36,7 @@ import {
   type Status,
 } from "./content";
 
-const LAST_UPDATED = "Nov 2, 2026";
+const LAST_UPDATED = "Dec 8, 2026";
 
 const SECTIONS = [
   { id: "architecture", title: "Architecture" },
@@ -271,9 +270,11 @@ export default function DesignDocumentPage() {
               <li><strong className="text-[var(--navy)]">Wondering why it&apos;s built this way?</strong> Section 4.</li>
             </ul>
             <p className="mt-3 text-sm leading-relaxed text-[var(--foreground)]/75">
-              Nora is partly built. <Badge status="Built" /> parts exist and work,{" "}
-              <Badge status="Mockup" /> parts show sample data, and{" "}
-              <Badge status="Planned" /> parts are designed but not written yet.
+              This describes Nora as handed off to the client on Dec 8, 2026.{" "}
+              <Badge status="Built" /> parts exist and work; the one{" "}
+              <Badge status="Planned" /> part, UNC single sign-on, isn&apos;t built
+              yet. (Our first version of this document, submitted Nov 5, described
+              Nora partway through the build.)
             </p>
           </Card>
           <Card>
@@ -312,7 +313,7 @@ export default function DesignDocumentPage() {
           n={1}
           id="architecture"
           title="Architecture"
-          intro="Nora is a three-tier, client-server web application: a React app in the browser, a FastAPI server, and a PostgreSQL database. It works by request and response; nothing is event-driven or real-time. This diagram expands our [first architecture diagram](/deliverables/architecture-diagram) with the modules that now exist."
+          intro="Nora is a three-tier, client-server web application: a React app in the browser, a FastAPI server, and a PostgreSQL database. It works by request and response; nothing is event-driven or real-time. This diagram expands our [first architecture diagram](/deliverables/architecture-diagram) from the midterm with every module of the final build."
         >
           <div className="rounded-2xl card-surface p-4 sm:p-6 print:break-inside-avoid print:p-2">
             <div className="overflow-x-auto">
@@ -327,7 +328,7 @@ export default function DesignDocumentPage() {
               </li>
               <li className="flex items-center gap-2">
                 <span className="h-3.5 w-5 rounded border-[1.5px] border-dashed border-slate-400 bg-slate-50" />
-                Planned, or owned by UNC or a third party
+                Not built yet (UNC SSO), or owned by UNC or a third party
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-6 border-t-[2.25px] border-dashed border-[var(--navy)]" />
@@ -335,9 +336,8 @@ export default function DesignDocumentPage() {
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-6 border-t-[1.5px] border-dotted border-slate-400" />
-                Planned or manual connection
+                Not built yet, or a manual step
               </li>
-              <li>* Ask uses fake data and Document is a placeholder until their endpoints exist.</li>
             </ul>
             <p className="mt-2 text-center text-xs text-[var(--foreground)]/50 sm:hidden print:hidden">
               Scroll sideways to see the whole diagram.
@@ -444,7 +444,7 @@ export default function DesignDocumentPage() {
           n={3}
           id="data"
           title="Detailed Data Definitions"
-          intro="Nora keeps all of its data in one PostgreSQL database. Five tables exist today; the rest are designed and listed at the end. Seed data comes from one JSON file, and configuration from environment variables."
+          intro="Nora keeps all of its data in one PostgreSQL database of 15 tables: content (documents, topics, tags, offices, FAQs), the RAG chunks, and the questions, feedback, saved items and usage events behind the dashboard. The policies come from the Link's inventory file, and configuration from environment variables."
         >
           <H3>Conventions</H3>
           <Bullets items={DATA_CONVENTIONS} />
@@ -457,9 +457,11 @@ export default function DesignDocumentPage() {
               </div>
             </div>
             <p className="mt-2 text-xs text-[var(--foreground)]/60">
-              Lines run from a foreign key (crow&apos;s foot: many) to the row it
-              points at (bar: one). A document has one office and many topics;
-              a topic has one default office and many documents.
+              The core content tables. Lines run from a foreign key (crow&apos;s
+              foot: many) to the row it points at (bar: one). A document has one
+              office and many topics; a topic has one default office and many
+              documents. The other ten tables&apos; foreign keys are listed in
+              their definitions below.
             </p>
           </div>
 
@@ -489,8 +491,8 @@ export default function DesignDocumentPage() {
           <P text="These relationships between fields aren't visible from the column types. Where the database doesn't enforce a rule, the application must." />
           <Bullets items={FIELD_RULES} />
 
-          <H3>Seed data file: research_policies.json</H3>
-          <P text="[backend/app/seed/data/research_policies.json](backend/app/seed/data/research_policies.json) is a JSON array with one object per policy. Its 16 entries are real public policies from the UNC Policy Knowledge Base. The seed script also defines 8 offices, 9 topics and the 2 demo users (`researcher1`, `admin1`) in Python." />
+          <H3>Seed data file: policy_inventory.json</H3>
+          <P text="[backend/app/seed/data/policy_inventory.json](backend/app/seed/data/policy_inventory.json) is a JSON array with one object per policy: the Link's inventory of 197 policies from the UNC Policy Knowledge Base, generated from their spreadsheet by `backend/scripts/build_policy_inventory.py` (regenerate it rather than editing it by hand). [policy_tags.json](backend/app/seed/data/policy_tags.json) holds the 77 tags and their definitions. The seed script also defines 10 offices, 9 topics and the 2 demo users (`researcher1`, `admin1`) in Python." />
           <Table
             head={["Field", "Format and rules"]}
             widths={["28%", "72%"]}
@@ -514,17 +516,6 @@ export default function DesignDocumentPage() {
             ])}
           />
 
-          <H3>Planned tables</H3>
-          <P text="Designed in [docs/database.md](docs/database.md), which has their full column lists. They'll be added through migrations as the features that need them are built." />
-          <Table
-            head={["Table", "Use", ""]}
-            widths={["24%", "66%", "10%"]}
-            rows={PLANNED_TABLES.map((t) => [
-              <code key="n" className="font-mono text-xs font-semibold text-[var(--navy)]">{t.name}</code>,
-              t.use,
-              <Badge key="b" status="Planned" />,
-            ])}
-          />
         </Section>
 
         {/* 4. Design rationale */}
